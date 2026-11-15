@@ -19,8 +19,9 @@ export default function DIY(): JSX.Element {
                 of my <Link href="/diy/casemod">other diy projects</Link>.
             </p>
             <p>
-                In the past I have written some more blogs and tutorials, they are quite outdated now but you can still
-                find them on my <a href="https://playground.ome.gs/">playground website</a>.
+                In the past I have written some more blogs and tutorials, they are quite outdated now and unfortunately
+                they are currently not available. I might restore them, but untill then you can view some relics on 
+                my <a href="https://codepen.io/i-am-omega">Codepen</a>.
             </p>
             <div className="diy-images">
                 <div className="diy-image-wrapper">
