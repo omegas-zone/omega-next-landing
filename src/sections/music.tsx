@@ -1,19 +1,37 @@
-import React, { JSX } from 'react';
-import Image from 'next/image';
+import type { JSX } from 'react';
 
-import Tracks from '@/components/tracks';
+import ReleaseCarousel from '@/components/release-carousel';
+import { API_URL } from '@/lib/api';
+import type { Release } from '@/types/all';
 
 import './_scss/music.scss';
 
-export default function Music(): JSX.Element {
-    return (<section id="music">
-        <h2>Top 10</h2>
-        <audio></audio>
-        <Image src="/images/cover.jpg" alt="" width={320} height={320} className="cover"/>
-        <p>
-            Here you can listen to my personal top 10, as well as a live set that I have performed on a small
-            festival. To find the full list of tracks, check out <a href="/music">this page</a>.
-        </p>
-        <Tracks currentSection={0} showTitle={false} />
-    </section>);
+async function getReleases(): Promise<Release[]> {
+    try {
+        const response = await fetch(API_URL + '/releases', {
+            next: { revalidate: 300 },
+        });
+
+        if (!response.ok) {
+            throw new Error('Releases endpoint returned ' + response.status);
+        }
+
+        const releases: unknown = await response.json();
+
+        return Array.isArray(releases) ? releases : [];
+    } catch (error) {
+        console.error('Failed to load releases', error);
+
+        return [];
+    }
+}
+
+export default async function Music(): Promise<JSX.Element> {
+    const releases = await getReleases();
+
+    return (
+        <section id="music">
+            <ReleaseCarousel releases={releases} />
+        </section>
+    );
 }

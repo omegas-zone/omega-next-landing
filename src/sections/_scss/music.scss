@@ -10,36 +10,60 @@ section#music {
     h2 {
         font-family: $ff-header-music;
         margin-block-end: 0;
+        flex: 1;
+        overflow-wrap: anywhere;
+        text-align: center;
     }
     article {
         margin-bottom: 1rem;
     }
-    p,
-    p > a {
+    p {
         font-size: 1.5rem;
         width: 50vw;
-    }
-    li {
-        counter-increment: track;
-
-        &:before {
-            content: "#" counter(track);
-        }
-        &:nth-of-type(11):before {
-            content: "Set";
-        }
-        &:nth-of-type(11) {
-            margin-top: 1.5rem;
-        }
-        &:nth-of-type(12):before {
-            content: "Latest";
-        }
-        &:nth-of-type(12) {
-            margin-top: 1rem;
-        }
+        text-align: center;
     }
     ul {
         counter-reset: track;
+    }
+    .release-carousel {
+        width: 50vw;
+    }
+    .release-heading {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+    .release-chevron {
+        position: absolute;
+        inset-block-end: 0;
+        display: grid;
+        place-items: center;
+        inline-size: 2.75rem;
+        block-size: 2.75rem;
+        flex-shrink: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        cursor: pointer;
+
+        svg {
+            color: $clr-purple;
+        }
+
+        &:hover {
+            background: light-dark($clr-lighter, $clr-darker);
+        }
+        &:focus-visible {
+            outline: 2px solid $clr-purple;
+            outline-offset: 2px;
+        }
+    }
+    .release-chevron--previous {
+        inset-inline-end: 100%;
+    }
+    .release-chevron--next {
+        inset-inline-start: 100%;
     }
     .cover {
         position: absolute;
@@ -61,22 +85,18 @@ section#music {
         margin-inline: 1rem;
 
         h2 {
-            visibility: hidden;
-            position: relative !important;
             margin-block: 1rem;
-
-            &:after {
-                visibility: visible;
-                position: absolute !important;
-                top: 0;
-                left: 0;
-                content: "Music";
-            }
         }
         p,
         p > a {
             font-size: 1.2rem;
             width: 90%;
+        }
+        .release-carousel {
+            width: 90%;
+        }
+        .release-heading {
+            gap: .25rem;
         }
         .cover {
             display: none;

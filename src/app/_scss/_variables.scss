@@ -34,6 +34,13 @@
     font-display: swap;
 }
 @font-face {
+    font-family: 'Mea Culpa';
+    src: url('/fonts/mea-culpa.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
     font-family: 'Moirai One';
     src: url('/fonts/moirai-one.ttf') format('truetype');
     font-weight: normal;
@@ -64,4 +71,4 @@ $ff-header-music:   'Moirai One', 'Afacad', sans-serif;
 $ff-header-travels: 'Knewave', 'Afacad', sans-serif;
 $ff-header-whisky:  'Knewave', 'Afacad', sans-serif;
 $ff-header-diy:     'Driftwood', 'Afacad', sans-serif;
-$ff-header-resume:  'Garamond', 'Afacad', serif;
+$ff-header-resume:  'Mea Culpa', 'Afacad', serif;

@@ -43,6 +43,11 @@ export type Section = {
     tracks: Track[];
 };
 
+export type Release = Pick<Section, 'id' | 'title' | 'tracks'> & {
+    description: string | null;
+    cover: string | null;
+};
+
 export type RotationAngles = [number, number, number] & {
     __brand: 'rotationAngles';
 };
@@ -81,6 +86,7 @@ export type Track = {
     title: string;
     slug: string;
     file: string;
+    url?: string;
     duration: number;
     remark?: string | null;
 };

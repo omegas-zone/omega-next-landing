@@ -1,13 +1,17 @@
 'use client';
 
-import React, { JSX, useRef, useState } from 'react';
+import React, { JSX, useEffect, useRef, useState } from 'react';
 import AudioPlayer, { RHAP_UI } from 'react-h5-audio-player';
 import { STORAGE_URL } from '@/lib/api';
 
-import type { Section } from '@/types/all';
+import type { Section, Track } from '@/types/all';
 
 import 'react-h5-audio-player/lib/styles.css';
 import './_scss/tracks.scss';
+
+function getTrackUrl(track: Track): string {
+    return track.url ?? STORAGE_URL + '/' + track.file;
+}
 
 function formatTime(seconds: number | null): string {
     if (seconds == null || Number.isNaN(seconds)) {
@@ -44,10 +48,12 @@ function getVisitorId(): string {
 type Props = {
     section: Section;
     showTitle: boolean;
+    scrollable?: boolean;
 };
 
-export default function TracksClient({section, showTitle}: Props): JSX.Element {
+export default function TracksClient({section, showTitle, scrollable = false}: Props): JSX.Element {
     const playerRef = useRef<AudioPlayer | null>(null);
+    const trackListRef = useRef<HTMLUListElement>(null);
     const shouldPlayRef = useRef<boolean>(false);
 
     const [isLoading, setIsLoading] = useState(false);
@@ -57,13 +63,35 @@ export default function TracksClient({section, showTitle}: Props): JSX.Element {
     const firstTrack = section.tracks?.[0];
 
     const [currentTrack, setCurrentTrack] = useState<string | null>(
-        firstTrack ? STORAGE_URL + '/' + firstTrack.file : null
+        firstTrack ? getTrackUrl(firstTrack) : null
     );
     const [currentTime, setCurrentTime] = useState<number | null>(null);
     const [duration, setDuration] = useState<number | null>(null);
     const [currentTrackIndex, setCurrentTrackIndex] = useState<number | null>(
         firstTrack ? 0 : null
     );
+
+    useEffect(() => {
+        const list = trackListRef.current;
+        if (!scrollable || !list || currentTrackIndex === null) {
+            return;
+        }
+
+        const row = list.children[currentTrackIndex];
+        if (!row) {
+            return;
+        }
+
+        const listTop = list.getBoundingClientRect().top + list.clientTop;
+        const listBottom = listTop + list.clientHeight;
+        const { top, bottom } = row.getBoundingClientRect();
+
+        if (top < listTop) {
+            list.scrollTop += top - listTop;
+        } else if (bottom > listBottom) {
+            list.scrollTop += bottom - listBottom;
+        }
+    }, [currentTrackIndex, scrollable]);
 
     const updatePlaySession = (
         playId: number,
@@ -123,7 +151,7 @@ export default function TracksClient({section, showTitle}: Props): JSX.Element {
             return;
         }
 
-        const fileUrl = STORAGE_URL + '/' + track.file;
+        const fileUrl = getTrackUrl(track);
         const audio = getAudioElement();
 
         setCurrentTrackIndex(index);
@@ -264,10 +292,15 @@ export default function TracksClient({section, showTitle}: Props): JSX.Element {
             <article key={section.id} id={'section_' + section.id} className={showTitle ? 'album' : 'no-album'}>
                 {showTitle && (<h3>{section.title}</h3>)}
 
-                <ul>
+                <ul
+                    ref={trackListRef}
+                    className={scrollable ? 'track-list--scrollable' : undefined}
+                    tabIndex={scrollable ? 0 : undefined}
+                    aria-label={scrollable ? 'Tracks on ' + section.title : undefined}
+                >
                     {(section.tracks ?? []).map(
                         (track, index) => {
-                            const fileUrl = STORAGE_URL + '/' + track.file;
+                            const fileUrl = getTrackUrl(track);
                             const isPlaying = currentTrack === fileUrl && currentTime != null;
 
                             return (

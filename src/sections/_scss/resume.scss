@@ -20,6 +20,12 @@ section#resume {
     :is(h2, h3) {
         font-family: $ff-header-resume;
     }
+    h2 {
+        font-size: 4rem;
+    }
+    h3 {
+        font-size: 3rem;
+    }
     article {
         display: flex;
         align-items: center;
