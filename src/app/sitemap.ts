@@ -41,10 +41,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             lastModified: new Date(),
         },
         {
-            url: BASE_URL + '/music',
-            lastModified: new Date(),
-        },
-        {
             url: BASE_URL + '/whisky',
             lastModified: new Date(),
         },
